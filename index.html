@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="متجر الألعاب الأفضل في المنطقة - نوفر ألعاب آمنة وتعليمية للأطفال من جميع الأعمار. فرعان لخدمتكم">
-    <meta name="keywords" content="ألعاب, متجر ألعاب, ألعاب أطفال, ألعاب تعليمية, ألعاب آمنة">
-    <title>عالم الرفاهة للألعاب | زاوية الرياضة للمعدات الترفيهية والألعاب</title>
+    <meta name="description" content="شركة زاوية الرياضة لاستيراد المعدات الرياضية والترفيهية والألعاب - الموقع الرسمي والبيانات التعريفية والتجارية للشركة ومتاجرها (عالم الرفاهة للألعاب وماراثون للمعدات الرياضية) في ليبيا">
+    <meta name="keywords" content="زاوية الرياضة, استيراد معدات رياضية, عالم الرفاهة, ماراثون, ليبيا, الزاوية, بيانات الشركة">
+    <title>شركة زاوية الرياضة لاستيراد المعدات الرياضية والترفيهية والألعاب</title>
     <link rel="icon" type="image/png" href="assets/images/logo.png">
     <link rel="shortcut icon" type="image/png" href="assets/images/logo.png">
     <link rel="stylesheet" href="style.css">
@@ -14,22 +14,30 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 </head>
-<body>
-    <!-- Top Scroll Progress Bar (4 Brand Brick Colors) -->
+<body class="theme-company">
+    <!-- Top Scroll Progress Bar -->
     <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
     <!-- Header & Navigation -->
     <header class="header" id="header">
         <div class="container">
             <nav class="nav-container" aria-label="التنقل الرئيسي">
-                <a href="#home" class="logo">
-                    <img src="assets/images/logo.png" alt="عالم الرفاهة للألعاب" class="logo-img">
+                <a href="#home" class="logo brand-logo-mark">
+                    <span class="brand-mark-icon bg-company"><i class="fas fa-landmark"></i></span>
+                    <span class="brand-mark-text">
+                        <strong>زاوية الرياضة</strong>
+                        <small>للاستيراد والمعدات</small>
+                    </span>
                 </a>
 
                 <div class="nav-menu" id="navMenu">
                     <div class="nav-drawer-header">
-                        <a href="#home" class="drawer-logo">
-                            <img src="assets/images/logo.png" alt="عالم الرفاهة للألعاب" class="drawer-logo-img">
+                        <a href="#home" class="drawer-logo brand-logo-mark">
+                            <span class="brand-mark-icon bg-company"><i class="fas fa-landmark"></i></span>
+                            <span class="brand-mark-text">
+                                <strong>زاوية الرياضة</strong>
+                                <small>للاستيراد والمعدات</small>
+                            </span>
                         </a>
                         <button type="button" class="mobile-menu-close" id="mobileMenuClose" aria-label="إغلاق القائمة">
                             <i class="fas fa-times"></i>
@@ -38,21 +46,16 @@
 
                     <ul class="nav-links-list">
                         <li><a href="#home" class="nav-link active">الرئيسية</a></li>
-                        <li><a href="#about" class="nav-link">من نحن</a></li>
-                        <li><a href="#products" class="nav-link">المنتجات</a></li>
-                        <li><a href="#branches" class="nav-link">الفروع</a></li>
-                        <li><a href="#owner" class="nav-link">صاحب المتجر</a></li>
-                        <li><a href="#Testimonials" class="nav-link">آراء العملاء</a></li>
+                        <li><a href="#company-info" class="nav-link">بيانات الشركة</a></li>
+                        <li><a href="#divisions" class="nav-link">متاجرنا</a></li>
                     </ul>
 
                     <div class="nav-actions">
-                        <a href="https://www.arafaha.store/" target="_blank" rel="noopener" class="nav-link nav-website-link">
-                            <i class="fas fa-shopping-bag"></i>
-                            <span>المتجر الإلكتروني</span>
+                        <a href="alrafaha.html" class="nav-link nav-store-logo-btn" aria-label="عالم الرفاهة للألعاب" title="عالم الرفاهة للألعاب">
+                            <img src="assets/images/logo.png" alt="عالم الرفاهة للألعاب">
                         </a>
-                        <a href="https://wa.me/218921100108" target="_blank" rel="noopener" class="nav-link btn btn-gradient">
-                            <i class="fab fa-whatsapp"></i>
-                            <span>تواصل معنا</span>
+                        <a href="marathon.html" class="nav-link nav-store-logo-btn" aria-label="ماراثون سبورت للمعدات الرياضية" title="ماراثون سبورت">
+                            <img src="assets/images/marathon-logo.png" alt="ماراثون سبورت">
                         </a>
                     </div>
                 </div>
@@ -65,607 +68,233 @@
     </header>
     <div class="nav-backdrop" id="navBackdrop" aria-hidden="true"></div>
 
-    <!-- Hero Section -->
-    <section class="hero" id="home">
-        <!-- Parallax + Floating Toy Building Blocks -->
-        <div class="hero-shapes" aria-hidden="true">
-            <div class="shape-parallax" data-speed="18">
-                <div class="toy-block block-red"><span class="stud"></span><span class="stud"></span></div>
-            </div>
-            <div class="shape-parallax" data-speed="26">
-                <div class="toy-block block-blue"><span class="stud"></span></div>
-            </div>
-            <div class="shape-parallax" data-speed="14">
-                <div class="toy-block block-yellow"><span class="stud"></span><span class="stud"></span></div>
-            </div>
-            <div class="shape-parallax" data-speed="22">
-                <div class="toy-block block-green"><span class="stud"></span></div>
-            </div>
-        </div>
-
+    <!-- Corporate Hero Section -->
+    <section class="hero hero-company" id="home">
         <div class="container hero-grid">
-            <!-- Hero Editorial Copy -->
             <div class="hero-content">
                 <div class="hero-pill">
                     <span class="pill-dot"></span>
-                    <span>منذ عام 1991 • أكثر من 35 عاماً من السعادة</span>
+                    <span>تأسست عام 1991 • دولة ليبيا – الزاوية</span>
                 </div>
 
-                <h1 class="hero-title">
-                    عالمٌ من
-                    <span class="title-highlight">المرح</span>
-                    و<span class="title-highlight-blue">الإبداع</span>
-                    لأطفالك
+                <h1 class="hero-title company-hero-title">
+                    شركة <span class="title-highlight">زاوية الرياضة</span>
+                    لاستيراد المعدات الرياضية والترفيهية والألعاب
                 </h1>
 
                 <p class="hero-subtitle">
-                    نوفر تشكيلة مختارة من الألعاب الآمنة والتعليمية والترفيهية لجميع الأعمار، بخبرة تمتد لعقود عبر فرعينا في الزاوية ومتجرنا الإلكتروني.
+                    مؤسسة تجارية ليبية رائدة في استيراد وتوزيع المعدات الرياضية، الأجهزة الترفيهية، وألعاب الأطفال المعتمدة منذ أكثر من 35 عاماً، وتضم تحت مظلتها كلاً من متجر <strong>عالم الرفاهة للألعاب</strong> ومتجر <strong>ماراثون للمعدات الرياضية</strong>.
                 </p>
 
                 <div class="hero-buttons">
-                    <a href="#products" class="btn btn-primary btn-toy">
-                        <span>تصفح المنتجات</span>
-                        <i class="fas fa-arrow-left"></i>
+                    <a href="#company-info" class="btn btn-primary">
+                        <i class="fas fa-info-circle"></i>
+                        <span>بيانات الشركة والتواصل</span>
                     </a>
-                    <a href="https://www.arafaha.store/" target="_blank" rel="noopener" class="btn btn-website btn-toy">
-                        <i class="fas fa-store"></i>
-                        <span>زيارة المتجر الإلكتروني</span>
+                    <a href="alrafaha.html" class="btn btn-website">
+                        <i class="fas fa-cubes"></i>
+                        <span>متجر عالم الرفاهة</span>
                     </a>
-                    <a href="#branches" class="btn btn-outline">
-                        <i class="fas fa-map-marker-alt"></i>
-                        <span>موقع الفروع</span>
+                    <a href="marathon.html" class="btn btn-outline">
+                        <i class="fas fa-dumbbell"></i>
+                        <span>متجر ماراثون الرياضي</span>
                     </a>
-                </div>
-
-                <div class="hero-trust-strip">
-                    <div class="trust-item">
-                        <i class="fas fa-shield-alt"></i>
-                        <span>معتمدة وآمنة 100%</span>
-                    </div>
-                    <div class="trust-item">
-                        <i class="fas fa-store-alt"></i>
-                        <span>فرعان في الزاوية</span>
-                    </div>
-                    <div class="trust-item">
-                        <i class="fas fa-truck"></i>
-                        <span>تسوق أونلاين بسهولة</span>
-                    </div>
                 </div>
             </div>
 
-            <!-- Hero Visual Collage -->
+            <!-- Corporate Profile Summary Card -->
             <div class="hero-visual">
-                <div class="hero-showcase-frame" data-tilt>
-                    <div class="frame-badge-top">
-                        <i class="fas fa-sparkles"></i>
-                        <span>عالم الرفاهة للألعاب</span>
-                    </div>
-                    <div class="hero-photo-wrap">
-                        <img src="assets/images/hero.webp" alt="أقسام وأرفف متجر عالم الرفاهة للألعاب" class="hero-main-img">
-                        <div class="hero-photo-overlay"></div>
-                    </div>
-                    <div class="hero-floating-card card-float-1" data-hero-card="0">
-                        <div class="float-icon bg-blue"><i class="fas fa-helicopter"></i></div>
-                        <div class="float-text">
-                            <strong>طائرات وتحكم</strong>
-                            <span>أحدث موديلات الدرون</span>
+                <div class="company-dossier-card" data-tilt>
+                    <div class="dossier-head">
+                        <div class="dossier-icon"><i class="fas fa-shield-alt"></i></div>
+                        <div>
+                            <span class="dossier-kicker">ملف الشركة الرسمي</span>
+                            <h3>البطاقة التعريفية للنشاط</h3>
                         </div>
                     </div>
-                    <div class="hero-floating-card card-float-2" data-hero-card="1">
-                        <div class="float-icon bg-yellow"><i class="fas fa-chess"></i></div>
-                        <div class="float-text">
-                            <strong>ألعاب العائلة</strong>
-                            <span>متعة لكل الأعمار</span>
+
+                    <dl class="dossier-list">
+                        <div class="dossier-row">
+                            <dt>الاسم الرسمي</dt>
+                            <dd>شركة زاوية الرياضة لاستيراد المعدات الرياضية والترفيهية والألعاب</dd>
                         </div>
+                        <div class="dossier-row">
+                            <dt>النشاط الرئيسي</dt>
+                            <dd>استيراد المعدات الرياضية والترفيهية والألعاب</dd>
+                        </div>
+                        <div class="dossier-row">
+                            <dt>الموقع</dt>
+                            <dd>مدينة الزاوية، دولة ليبيا</dd>
+                        </div>
+                        <div class="dossier-row">
+                            <dt>البريد الإلكتروني</dt>
+                            <dd>zawiaalsport@gmail.com</dd>
+                        </div>
+                        <div class="dossier-row">
+                            <dt>تاريخ التأسيس</dt>
+                            <dd>منذ عام 1991 (+35 سنة خبرة)</dd>
+                        </div>
+                    </dl>
+
+                    <div class="dossier-divisions">
+                        <a href="alrafaha.html" class="mini-div-pill pill-toys">
+                            <i class="fas fa-cubes"></i> عالم الرفاهة (ألعاب)
+                        </a>
+                        <a href="marathon.html" class="mini-div-pill pill-sports">
+                            <i class="fas fa-bolt"></i> ماراثون (رياضة)
+                        </a>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- Bottom Wavy Divider -->
-        <div class="hero-wave" aria-hidden="true">
+        <div class="hero-wave hero-wave-company" aria-hidden="true">
             <svg viewBox="0 0 1440 90" preserveAspectRatio="none">
-                <path d="M0,40 C320,95 620,0 960,55 C1200,90 1340,35 1440,25 L1440,90 L0,90 Z"></path>
+                <path d="M0,45 C360,95 720,0 1080,55 C1260,82 1365,45 1440,30 L1440,90 L0,90 Z"></path>
             </svg>
         </div>
     </section>
 
-    <!-- Playful Marquee Ticker -->
-    <div class="marquee-band" aria-hidden="true">
-        <div class="marquee-track">
-            <div class="marquee-group">
-                <span><i class="fas fa-cube"></i> ألعاب تعليمية وتفاعلية</span>
-                <span><i class="fas fa-shield-alt"></i> معايير سلامة عالمية</span>
-                <span><i class="fas fa-bicycle"></i> دراجات ومسابح الصيف</span>
-                <span><i class="fas fa-gamepad"></i> طائرات تحكم وسيارات RC</span>
-                <span><i class="fas fa-award"></i> خبرة تمتد منذ 1991</span>
-                <span><i class="fas fa-map-pin"></i> فرعان في مدينة الزاوية</span>
-            </div>
-            <div class="marquee-group">
-                <span><i class="fas fa-cube"></i> ألعاب تعليمية وتفاعلية</span>
-                <span><i class="fas fa-shield-alt"></i> معايير سلامة عالمية</span>
-                <span><i class="fas fa-bicycle"></i> دراجات ومسابح الصيف</span>
-                <span><i class="fas fa-gamepad"></i> طائرات تحكم وسيارات RC</span>
-                <span><i class="fas fa-award"></i> خبرة تمتد منذ 1991</span>
-                <span><i class="fas fa-map-pin"></i> فرعان في مدينة الزاوية</span>
-            </div>
-        </div>
-    </div>
-
-    <!-- About Section -->
-    <section class="section about-section" id="about">
+    <!-- Basic Company Info & Contact Section -->
+    <section class="section cbl-section" id="company-info">
         <div class="container">
             <div class="section-header reveal-up">
-                <span class="section-kicker kicker-red">تعرّف علينا</span>
-                <h2 class="section-title">قصتنا وشغفنا بعالم اللعب</h2>
-                <p class="section-lead">نختار كل لعبة بعناية لتمنح طفلك الأمان، الفضول، والضحكة الصادقة.</p>
+                <span class="section-kicker kicker-blue">البيانات الأساسية</span>
+                <h2 class="section-title">بيانات الشركة وقنوات التواصل</h2>
+                <p class="section-lead">الاسم التجاري، مجال العمل، العناوين، وبيانات التواصل الرسمية للشركة في ليبيا.</p>
             </div>
 
-            <div class="about-bento">
-                <!-- Story Card -->
-                <article class="about-story-card reveal-up">
-                    <div class="story-watermark" aria-hidden="true">1991</div>
-                    <div class="story-tag">رسالتنا منذ البداية</div>
-                    <h3>اللعب هو البداية الحقيقية لتنمية الإبداع</h3>
+            <div class="cbl-grid">
+                <!-- Company Identity & Locations -->
+                <article class="cbl-panel reveal-up">
+                    <div class="cbl-panel-head">
+                        <i class="fas fa-building"></i>
+                        <h3>بيانات الشركة والموقع</h3>
+                    </div>
+                    <div class="cbl-fields">
+                        <div class="cbl-field">
+                            <span class="cbl-label">اسم الشركة</span>
+                            <strong class="cbl-val">شركة زاوية الرياضة لاستيراد المعدات الرياضية والترفيهية والألعاب</strong>
+                        </div>
+                        <div class="cbl-field">
+                            <span class="cbl-label">مجال العمل</span>
+                            <strong class="cbl-val">استيراد المعدات الرياضية، المستلزمات الترفيهية، وألعاب الأطفال</strong>
+                        </div>
+                        <div class="cbl-field">
+                            <span class="cbl-label">الموقع الرئيسي</span>
+                            <strong class="cbl-val">شارع الضمان، جزيرة الزهيوي، الزاوية — ليبيا</strong>
+                        </div>
+                        <div class="cbl-field">
+                            <span class="cbl-label">الفرع الثاني</span>
+                            <strong class="cbl-val">الطريق الساحلي جود دائم بجوار العموري سبورت، الزاوية — ليبيا</strong>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Public Contact & Stores -->
+                <article class="cbl-panel reveal-up" data-delay="120">
+                    <div class="cbl-panel-head">
+                        <i class="fas fa-headset"></i>
+                        <h3>التواصل والمتاجر الإلكترونية</h3>
+                    </div>
+                    <div class="cbl-fields">
+                        <div class="cbl-field">
+                            <span class="cbl-label">رقم الهاتف</span>
+                            <strong class="cbl-val" dir="ltr">
+                                <a href="tel:+218921100108" class="phone-link">+218 92-1100108</a> &bull;
+                                <a href="tel:+218966112345" class="phone-link">+218 96-6112345</a>
+                            </strong>
+                        </div>
+                        <div class="cbl-field">
+                            <span class="cbl-label">واتساب (WhatsApp)</span>
+                            <strong class="cbl-val" dir="ltr">
+                                <a href="https://wa.me/218921100108" target="_blank" rel="noopener" class="phone-link">+218 92-1100108</a>
+                            </strong>
+                        </div>
+                        <div class="cbl-field">
+                            <span class="cbl-label">البريد الإلكتروني</span>
+                            <strong class="cbl-val"><a href="mailto:zawiaalsport@gmail.com" class="phone-link">zawiaalsport@gmail.com</a></strong>
+                        </div>
+                        <div class="cbl-field">
+                            <span class="cbl-label">المتاجر الإلكترونية</span>
+                            <strong class="cbl-val" dir="ltr">
+                                <a href="https://www.arafaha.store/" target="_blank" rel="noopener" class="phone-link">www.arafaha.store</a> &bull;
+                                <a href="https://marathonsport.store/" target="_blank" rel="noopener" class="phone-link">marathonsport.store</a>
+                            </strong>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Two Store Divisions -->
+    <section class="section divisions-section" id="divisions">
+        <div class="container">
+            <div class="section-header reveal-up">
+                <span class="section-kicker kicker-yellow">القطاعات التجارية التابعة</span>
+                <h2 class="section-title">متاجر شركة زاوية الرياضة</h2>
+                <p class="section-lead">تعمل الشركة عبر علامتين تجاريتين متخصصتين لخدمة قطاع ألعاب الأطفال وقطاع المعدات الرياضية.</p>
+            </div>
+
+            <div class="divisions-grid">
+                <!-- Division 1: Al-Rafahia (Toys) -->
+                <article class="division-card div-toys reveal-up" data-delay="0">
+                    <div class="division-top">
+                        <div class="division-logo-box">
+                            <img src="assets/images/logo.png" alt="شعار عالم الرفاهة للألعاب">
+                        </div>
+                        <span class="division-tag tag-toys">قطاع الألعاب والترفيه</span>
+                    </div>
+                    <h3>عالم الرفاهة للألعاب</h3>
                     <p>
-                        نؤمن بأن اللعب جزء أساسي من بناء شخصية الطفل وتطوير مهاراته الحركية والذهنية. لذلك نحرص على انتقاء ألعاب آمنة وتعليمية تجمع بين الجودة العالية والمتعة الحقيقية.
+                        متجر متخصص في توفير الألعاب الآمنة والتعليمية، الطائرات اللاسلكية، مسابح الصيف، ألعاب العائلة، ودراجات الأطفال بمقاسات مختلفة عبر فرعي الزاوية والمتجر الإلكتروني.
                     </p>
-                    <p>
-                        يقدّم متجر عالم الرفاهة للألعاب فرعين مجهزين بأحدث الألعاب العالمية والمحلية، مع فريق متخصص يساعدكم في اختيار الأنسب لعمر واهتمامات أطفالكم.
-                    </p>
-
-                    <div class="about-stats">
-                        <div class="stat-box">
-                            <span class="stat-num" data-count="35" data-prefix="+">+0</span>
-                            <span class="stat-label">سنة خبرة</span>
-                        </div>
-                        <div class="stat-box">
-                            <span class="stat-num" data-count="2">0</span>
-                            <span class="stat-label">فروع بالزاوية</span>
-                        </div>
-                        <div class="stat-box">
-                            <span class="stat-num" data-count="100" data-suffix="%">0%</span>
-                            <span class="stat-label">أمان وجودة</span>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Why Us Bento Tiles -->
-                <div class="why-grid">
-                    <div class="why-tile tile-red reveal-up" data-delay="0">
-                        <div class="why-icon"><i class="fas fa-check-double"></i></div>
-                        <h4>ألعاب آمنة ومعتمدة عالمياً</h4>
-                        <p>خامات غير سامة ومطابقة لمواصفات السلامة للأعمار الصغيرة.</p>
-                    </div>
-                    <div class="why-tile tile-blue reveal-up" data-delay="80">
-                        <div class="why-icon"><i class="fas fa-layer-group"></i></div>
-                        <h4>تشكيلة واسعة لجميع الأعمار</h4>
-                        <p>من ألعاب الرضّع التفاعلية حتى الدرون والدراجات.</p>
-                    </div>
-                    <div class="why-tile tile-yellow reveal-up" data-delay="160">
-                        <div class="why-icon"><i class="fas fa-tags"></i></div>
-                        <h4>أسعار منافسة وعروض مميزة</h4>
-                        <p>قيمة حقيقية وتنوع يناسب جميع الميزانيات.</p>
-                    </div>
-                    <div class="why-tile tile-green reveal-up" data-delay="240">
-                        <div class="why-icon"><i class="fas fa-hands-helping"></i></div>
-                        <h4>فريق متخصص وفرعان لخدمتكم</h4>
-                        <p>استشارة صادقة لمساعدتك في اختيار الهدية المثالية.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Features Section -->
-    <section class="section features-section" id="features">
-        <div class="container">
-            <div class="section-header reveal-up">
-                <span class="section-kicker kicker-blue">لماذا عالم الرفاهة؟</span>
-                <h2 class="section-title">مميزاتنا التي نصنع بها الفارق</h2>
-            </div>
-
-            <div class="features-grid">
-                <div class="feature-brick brick-red reveal-up" data-delay="0">
-                    <span class="brick-num">01</span>
-                    <div class="card-icon"><i class="fas fa-shield-alt"></i></div>
-                    <h4 class="card-title">السلامة أولاً</h4>
-                    <p class="card-text">جميع ألعابنا معتمدة ومطابقة لمعايير السلامة العالمية لحماية أطفالك.</p>
-                </div>
-                <div class="feature-brick brick-blue reveal-up" data-delay="90">
-                    <span class="brick-num">02</span>
-                    <div class="card-icon"><i class="fas fa-graduation-cap"></i></div>
-                    <h4 class="card-title">تعليمية وترفيهية</h4>
-                    <p class="card-text">ألعاب تجمع بين المتعة والتعلم لتنمية الذكاء والمهارات الإبداعية.</p>
-                </div>
-                <div class="feature-brick brick-yellow reveal-up" data-delay="180">
-                    <span class="brick-num">03</span>
-                    <div class="card-icon"><i class="fas fa-star"></i></div>
-                    <h4 class="card-title">جودة عالية</h4>
-                    <p class="card-text">نختار أفضل الماركات العالمية الموثوقة لتدوم طويلاً مع اللعب اليومي.</p>
-                </div>
-                <div class="feature-brick brick-green reveal-up" data-delay="270">
-                    <span class="brick-num">04</span>
-                    <div class="card-icon"><i class="fas fa-heart"></i></div>
-                    <h4 class="card-title">خدمة متميزة</h4>
-                    <p class="card-text">فريقنا جاهز دائماً لمساعدتك في اختيار الألعاب والهدايا المناسبة.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Products Section -->
-    <section class="section products" id="products">
-        <div class="container">
-            <div class="section-header reveal-up">
-                <span class="section-kicker kicker-yellow">اكتشف الأقسام</span>
-                <h2 class="section-title">تشكيلة المنتجات</h2>
-                <p class="section-lead">اضغط على أي قسم للانتقال مباشرة إلى مجموعته في المتجر الإلكتروني</p>
-            </div>
-
-            <div class="products-bento">
-                <!-- 1 (Featured Wide) -->
-                <article class="product-card product-featured card-1 reveal-scale"
-                    data-url="https://www.arafaha.store/collections/drones-amp-flying-toys" data-tilt>
-                    <div class="product-image-carousel">
-                        <img src="assets/images/p2.webp" alt="طائرات تحكم وألعاب طيران">
-                        <span class="product-pill"><i class="fas fa-paper-plane"></i> الأكثر طلباً</span>
-                    </div>
-                    <div class="product-content">
-                        <div>
-                            <h4 class="product-title">طائرات تحكم وألعاب طيران</h4>
-                            <p class="product-sub">درون ومروحيات وطائرات تحكم عن بُعد</p>
-                        </div>
-                        <span class="product-cta">تصفح القسم <i class="fas fa-arrow-left"></i></span>
-                    </div>
-                </article>
-
-                <!-- 2 -->
-                <article class="product-card card-2 reveal-scale"
-                    data-url="https://www.arafaha.store/collections/pools-amp-summer-gear" data-tilt>
-                    <div class="product-image-carousel">
-                        <img src="assets/images/p1.webp" alt="مسابح ومستلزمات الصيف">
-                        <span class="product-pill"><i class="fas fa-water"></i> موسم الصيف</span>
-                    </div>
-                    <div class="product-content">
-                        <div>
-                            <h4 class="product-title">مسابح ومستلزمات الصيف</h4>
-                            <p class="product-sub">مسابح Intex وألعاب الشاطئ</p>
-                        </div>
-                        <span class="product-cta">تصفح القسم <i class="fas fa-arrow-left"></i></span>
-                    </div>
-                </article>
-
-                <!-- 3 -->
-                <article class="product-card card-3 reveal-scale"
-                    data-url="https://www.arafaha.store/collections/%D8%A7%D9%84%D8%B9%D8%A7%D8%A8-%D8%AA%D9%81%D8%A7%D8%B9%D9%84%D9%8A%D8%A9" data-tilt>
-                    <div class="product-image-carousel is-cropped">
-                        <img src="assets/images/p3.webp" alt="ألعاب تفاعلية">
-                        <span class="product-pill"><i class="fas fa-music"></i> ذكاء وتفاعل</span>
-                    </div>
-                    <div class="product-content">
-                        <div>
-                            <h4 class="product-title">ألعاب تفاعلية</h4>
-                            <p class="product-sub">ألعاب ناطقة وحركية محبوبة</p>
-                        </div>
-                        <span class="product-cta">تصفح القسم <i class="fas fa-arrow-left"></i></span>
-                    </div>
-                </article>
-
-                <!-- 4 (Featured Wide) -->
-                <article class="product-card product-featured card-4 reveal-scale"
-                    data-url="https://www.arafaha.store/collections/cars-amp-rc-vehicles" data-tilt>
-                    <div class="product-image-carousel">
-                        <img src="assets/images/p4.webp" alt="ألعاب الطاولة والعائلة">
-                        <span class="product-pill"><i class="fas fa-dice"></i> أجواء العائلة</span>
-                    </div>
-                    <div class="product-content">
-                        <div>
-                            <h4 class="product-title">ألعاب الطاولة والعائلة</h4>
-                            <p class="product-sub">شطرنج، أونو، لودو وألعاب جماعية</p>
-                        </div>
-                        <span class="product-cta">تصفح القسم <i class="fas fa-arrow-left"></i></span>
-                    </div>
-                </article>
-
-                <!-- 5 -->
-                <article class="product-card card-5 reveal-scale"
-                    data-url="https://www.arafaha.store/collections/party-amp-novelty-supplies" data-tilt>
-                    <div class="product-image-carousel is-studio">
-                        <img src="assets/images/p5.webp" alt="دراجات أطفال بمقاسات مختلفة">
-                        <span class="product-pill"><i class="fas fa-bicycle"></i> حركة ونشاط</span>
-                    </div>
-                    <div class="product-content">
-                        <div>
-                            <h4 class="product-title">دراجات أطفال بمقاسات مختلفة</h4>
-                            <p class="product-sub">تصاميم متنوعة للبنات والأولاد</p>
-                        </div>
-                        <span class="product-cta">تصفح القسم <i class="fas fa-arrow-left"></i></span>
-                    </div>
-                </article>
-            </div>
-
-            <div class="products-footer-cta reveal-up">
-                <a href="https://www.arafaha.store/collections" target="_blank" rel="noopener" class="btn btn-gradient btn-lg">
-                    <i class="fas fa-th-large"></i>
-                    <span>تصفح جميع المجموعات في المتجر</span>
-                    <i class="fas fa-arrow-left"></i>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Branches Section -->
-    <section class="section branches" id="branches">
-        <div class="container">
-            <div class="section-header reveal-up">
-                <span class="section-kicker kicker-green">نرحب بكم في فرعينا</span>
-                <h2 class="section-title">فروعنا في مدينة الزاوية</h2>
-                <p class="section-lead">تفضلوا بزيارتنا لاكتشاف أحدث الألعاب عن قرب</p>
-            </div>
-
-            <div class="branches-grid">
-                <!-- Branch 1 -->
-                <article class="branch-card branch-1 reveal-up" data-delay="0">
-                    <div class="branch-header">
-                        <div class="branch-header-top">
-                            <span class="branch-num-badge">فرع 01</span>
-                            <span class="branch-status" data-branch-status>
-                                <span class="status-dot"></span>
-                                <span class="status-text">جاري التحقق...</span>
-                            </span>
-                        </div>
-                        <h3 class="branch-name">الفرع الأول</h3>
-                        <p class="branch-tagline"><i class="fas fa-compass"></i> وسط المدينة</p>
-                    </div>
-                    <div class="branch-body">
-                        <div class="branch-info">
-                            <div class="info-item">
-                                <div class="info-icon"><i class="fas fa-map-marker-alt"></i></div>
-                                <div class="info-text">
-                                    <div class="info-label">العنوان</div>
-                                    <div class="info-value">شارع الضمان جزيرة الزهيوي، الزاوية</div>
-                                </div>
-                            </div>
-                            <div class="info-item">
-                                <div class="info-icon"><i class="fas fa-phone"></i></div>
-                                <div class="info-text">
-                                    <div class="info-label">الهاتف</div>
-                                    <div class="info-value">
-                                        <a href="tel:+218966112345" class="phone-link" dir="ltr">+218 96 611 2345</a>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="info-item">
-                                <div class="info-icon"><i class="fas fa-clock"></i></div>
-                                <div class="info-text">
-                                    <div class="info-label">ساعات العمل</div>
-                                    <div class="info-value">السبت - الخميس: 9 صباحاً - 11 مساءً<br>الجمعة: 2 ظهراً - 11 مساءً</div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="branch-map">
-                            <iframe
-                                src="https://maps.google.com/maps?q=32.752333,12.724556&output=embed&z=17"
-                                width="100%"
-                                height="100%"
-                                style="border:0;"
-                                allowfullscreen
-                                loading="lazy"
-                                referrerpolicy="no-referrer-when-downgrade"
-                                title="موقع الفرع الأول"></iframe>
-                        </div>
-                        <a href="https://maps.google.com/maps?q=32.752333,12.724556" target="_blank" rel="noopener" class="branch-directions-btn">
-                            <i class="fas fa-directions"></i>
-                            <span>الحصول على الاتجاهات</span>
+                    <ul class="division-highlights">
+                        <li><i class="fas fa-map-marker-alt"></i> الفروع: وسط المدينة (شارع الضمان) &amp; جود دائم (الطريق الساحلي)</li>
+                        <li><i class="fas fa-check-circle"></i> ألعاب معتمدة ومطابقة لمعايير السلامة</li>
+                        <li><i class="fas fa-check-circle"></i> تشكيلة لجميع الفئات العمرية</li>
+                    </ul>
+                    <div class="division-actions">
+                        <a href="alrafaha.html" class="btn btn-primary">
+                            <span>دخول صفحة عالم الرفاهة</span>
+                            <i class="fas fa-arrow-left"></i>
+                        </a>
+                        <a href="https://www.arafaha.store/" target="_blank" rel="noopener" class="btn btn-website">
+                            <i class="fas fa-shopping-bag"></i>
+                            <span>المتجر الإلكتروني</span>
                         </a>
                     </div>
                 </article>
 
-                <!-- Branch 2 -->
-                <article class="branch-card branch-2 reveal-up" data-delay="120">
-                    <div class="branch-header">
-                        <div class="branch-header-top">
-                            <span class="branch-num-badge">فرع 02</span>
-                            <span class="branch-status" data-branch-status>
-                                <span class="status-dot"></span>
-                                <span class="status-text">جاري التحقق...</span>
-                            </span>
+                <!-- Division 2: Marathon (Sports) -->
+                <article class="division-card div-sports reveal-up" data-delay="120">
+                    <div class="division-top">
+                        <div class="division-logo-box wide-logo">
+                            <img src="assets/images/marathon-logo.png" alt="شعار ماراثون سبورت">
                         </div>
-                        <h3 class="branch-name">الفرع الثاني</h3>
-                        <p class="branch-tagline"><i class="fas fa-compass"></i> جود دائم</p>
+                        <span class="division-tag tag-sports">قطاع المعدات الرياضية</span>
                     </div>
-                    <div class="branch-body">
-                        <div class="branch-info">
-                            <div class="info-item">
-                                <div class="info-icon"><i class="fas fa-map-marker-alt"></i></div>
-                                <div class="info-text">
-                                    <div class="info-label">العنوان</div>
-                                    <div class="info-value">الطريق الساحلي جود دائم بجوار العموري سبورت، الزاوية</div>
-                                </div>
-                            </div>
-                            <div class="info-item">
-                                <div class="info-icon"><i class="fas fa-phone"></i></div>
-                                <div class="info-text">
-                                    <div class="info-label">الهاتف</div>
-                                    <div class="info-value">
-                                        <a href="tel:+218966112345" class="phone-link" dir="ltr">+218 96 611 2345</a>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="info-item">
-                                <div class="info-icon"><i class="fas fa-clock"></i></div>
-                                <div class="info-text">
-                                    <div class="info-label">ساعات العمل</div>
-                                    <div class="info-value">السبت - الخميس: 9 صباحاً - 11 مساءً<br>الجمعة: 2 ظهراً - 11 مساءً</div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="branch-map">
-                            <iframe
-                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d209.67029232325933!2d12.773253823946925!3d32.773039297892026!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x13a921241658f64b%3A0x6a78dc102cdd73aa!2zQWFyYWZhaGEgV29ybGQgLSDYudin2YTZhSDYp9mE2LHZgdin2YfYqQ!5e0!3m2!1sen!2sly!4v1784753275552!5m2!1sen!2sly"
-                                width="100%"
-                                height="100%"
-                                style="border:0;"
-                                allowfullscreen
-                                loading="lazy"
-                                referrerpolicy="no-referrer-when-downgrade"
-                                title="موقع الفرع الثاني"></iframe>
-                        </div>
-                        <a href="https://maps.google.com/maps?q=32.773222,12.773111" target="_blank" rel="noopener" class="branch-directions-btn">
-                            <i class="fas fa-directions"></i>
-                            <span>الحصول على الاتجاهات</span>
+                    <h3>ماراثون سبورت للمعدات الرياضية</h3>
+                    <p>
+                        الذراع الرياضي للشركة لتوريد أجهزة اللياقة والجيم، الرياضات الجماعية، الرياضات القتالية، غرفة الألعاب، التخييم والصيد، والكؤوس والميداليات في ليبيا.
+                    </p>
+                    <ul class="division-highlights">
+                        <li><i class="fas fa-map-marker-alt"></i> الفرع: جود دائم (الطريق الساحلي بجوار العموري سبورت)</li>
+                        <li><i class="fas fa-check-circle"></i> اللياقة والجيم، الرياضات الجماعية والقتالية</li>
+                        <li><i class="fas fa-check-circle"></i> غرفة الألعاب، التخييم والصيد، والكؤوس والميداليات</li>
+                    </ul>
+                    <div class="division-actions">
+                        <a href="marathon.html" class="btn btn-crimson">
+                            <span>دخول صفحة ماراثون</span>
+                            <i class="fas fa-arrow-left"></i>
+                        </a>
+                        <a href="https://marathonsport.store/" target="_blank" rel="noopener" class="btn btn-dark-solid">
+                            <i class="fas fa-shopping-bag"></i>
+                            <span>المتجر الإلكتروني</span>
                         </a>
                     </div>
                 </article>
-            </div>
-        </div>
-    </section>
-
-    <!-- Store Owner Section -->
-    <section class="section owner-section" id="owner">
-        <div class="container">
-            <div class="section-header reveal-up">
-                <span class="section-kicker kicker-red">إدارة وخبرة</span>
-                <h2 class="section-title">صاحب المتجر</h2>
-            </div>
-
-            <div class="owner-card reveal-up">
-                <div class="owner-avatar-wrap">
-                    <div class="owner-avatar-ring">
-                        <div class="owner-avatar-circle">
-                            <i class="fas fa-user-tie"></i>
-                        </div>
-                    </div>
-                    <div class="owner-badge">مالك ومؤسس المتجر</div>
-                    <div class="owner-since">منذ 1991</div>
-                </div>
-
-                <div class="owner-details">
-                    <h3 class="owner-name">عبد الرزاق علي عصمان</h3>
-                    <blockquote class="owner-bio">
-                        مؤسس ومالك متجر عالم الرفاهة للألعاب منذ عام 1991، يؤمن بأن اللعب هو جوهر نمو الطفل وتطوره. بفضل خبرته الواسعة في عالم الألعاب، يحرص على توفير أفضل المنتجات وأكثرها أماناً لأطفالنا الصغار.
-                    </blockquote>
-
-                    <div class="owner-info-grid">
-                        <div class="owner-info-item">
-                            <div class="owner-info-icon bg-red"><i class="fas fa-phone"></i></div>
-                            <div>
-                                <div class="owner-info-label">رقم الهاتف</div>
-                                <div class="owner-info-value">
-                                    <a href="tel:+218913705556" class="phone-link" dir="ltr">+218 91-3705556</a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="owner-info-item">
-                            <div class="owner-info-icon bg-blue"><i class="fas fa-envelope"></i></div>
-                            <div>
-                                <div class="owner-info-label">البريد الإلكتروني</div>
-                                <div class="owner-info-value">
-                                    <a href="mailto:zawiaalsport@gmail.com" class="phone-link">zawiaalsport@gmail.com</a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="owner-info-item">
-                            <div class="owner-info-icon bg-yellow"><i class="fas fa-map-marker-alt"></i></div>
-                            <div>
-                                <div class="owner-info-label">المدينة</div>
-                                <div class="owner-info-value">الزاوية، ليبيا</div>
-                            </div>
-                        </div>
-                        <div class="owner-info-item">
-                            <div class="owner-info-icon bg-green"><i class="fas fa-store"></i></div>
-                            <div>
-                                <div class="owner-info-label">سنوات الخبرة</div>
-                                <div class="owner-info-value">+35 سنة في مجال الألعاب</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Comment & Rating Section -->
-    <section class="comment-section" id="Testimonials">
-        <div class="container">
-            <div class="comment-section-header reveal-up">
-                <span class="section-kicker kicker-dark">آراء عملائنا</span>
-                <h2 class="review-title">شاركنا رأيك وتجربتك</h2>
-                <p class="comment-section-subtitle">تقييمك وملاحظاتك تساعدنا على تقديم الأفضل دائماً</p>
-            </div>
-
-            <!-- Reviews Hub Layout: Summary + Form side-by-side on desktop -->
-            <div class="reviews-hub">
-                <!-- Summary Card -->
-                <div class="reviews-summary reveal-up">
-                    <div class="reviews-summary-score">
-                        <span class="reviews-big-score" id="avgScore">4.8</span>
-                        <div class="reviews-stars-avg" id="avgStars"></div>
-                        <span class="reviews-total-count" id="totalCount">0 تقييم</span>
-                    </div>
-                    <div class="reviews-bars" id="reviewsBars"></div>
-                </div>
-
-                <!-- Form Card -->
-                <div class="comment-form-wrapper reveal-up" data-delay="100">
-                    <form class="comment-form" id="commentForm">
-                        <div class="form-group">
-                            <label for="commentName" class="form-label">
-                                <i class="fas fa-user"></i>
-                                الاسم (اختياري)
-                            </label>
-                            <input type="text" id="commentName" class="form-input" placeholder="مجهول">
-                        </div>
-
-                        <div class="form-group">
-                            <label class="form-label">
-                                <i class="fas fa-star"></i>
-                                تقييمك للمتجر
-                            </label>
-                            <div class="star-rating-wrap">
-                                <div class="star-rating" id="starRating">
-                                    <input type="radio" name="rating" id="star5" value="5">
-                                    <label for="star5" title="ممتاز"><i class="fas fa-star"></i></label>
-                                    <input type="radio" name="rating" id="star4" value="4">
-                                    <label for="star4" title="جيد جداً"><i class="fas fa-star"></i></label>
-                                    <input type="radio" name="rating" id="star3" value="3">
-                                    <label for="star3" title="جيد"><i class="fas fa-star"></i></label>
-                                    <input type="radio" name="rating" id="star2" value="2">
-                                    <label for="star2" title="مقبول"><i class="fas fa-star"></i></label>
-                                    <input type="radio" name="rating" id="star1" value="1">
-                                    <label for="star1" title="ضعيف"><i class="fas fa-star"></i></label>
-                                </div>
-                                <span class="rating-text" id="ratingText">اختر تقييمك</span>
-                            </div>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="commentText" class="form-label">
-                                <i class="fas fa-comment-alt"></i>
-                                تعليقك وملاحظاتك
-                            </label>
-                            <textarea id="commentText" class="form-input form-textarea" placeholder="شاركنا تجربتك مع متجرنا..." rows="4" required></textarea>
-                        </div>
-
-                        <button type="submit" class="comment-submit-btn">
-                            <i class="fas fa-paper-plane"></i>
-                            <span>إرسال التقييم</span>
-                        </button>
-                    </form>
-
-                    <div class="comment-success" id="commentSuccess" style="display:none;">
-                        <div class="success-icon"><i class="fas fa-check-circle"></i></div>
-                        <h3>شكراً جزيلاً!</h3>
-                        <p>تم إرسال تقييمك بنجاح، نقدر رأيك ونسعى دائماً للتحسين.</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Reviews Display -->
-            <div class="reviews-display" id="reviewsDisplay">
-                <div class="reviews-grid" id="reviewsGrid"></div>
-                <div class="reviews-pagination" id="reviewsPagination"></div>
             </div>
         </div>
     </section>
@@ -679,40 +308,31 @@
             <div class="footer-content">
                 <div class="footer-section">
                     <h3>
-                        <img src="assets/images/logo.png" alt="عالم الرفاهة للألعاب" class="footer-logo-img">
-                        <span>عالم الرفاهة للألعاب</span>
+                        <span class="brand-mark-icon bg-company"><i class="fas fa-landmark"></i></span>
+                        <span>شركة زاوية الرياضة</span>
                     </h3>
-                    <p>متجرك المفضل للألعاب الآمنة والتعليمية. نوفر أفضل تشكيلة من الألعاب لجميع الأعمار في فرعينا منذ 1991.</p>
-                    <div class="social-links">
-                        <a href="#" class="social-link" aria-label="فيسبوك"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#" class="social-link" aria-label="تويتر"><i class="fab fa-twitter"></i></a>
-                        <a href="#" class="social-link" aria-label="انستغرام"><i class="fab fa-instagram"></i></a>
-                        <a href="#" class="social-link" aria-label="يوتيوب"><i class="fab fa-youtube"></i></a>
-                    </div>
+                    <p>شركة زاوية الرياضة لاستيراد المعدات الرياضية والترفيهية والألعاب — الزاوية، ليبيا (منذ 1991).</p>
                 </div>
                 <div class="footer-section">
-                    <h3>روابط سريعة</h3>
-                    <a href="#about">من نحن</a>
-                    <a href="#products">المنتجات</a>
-                    <a href="#branches">الفروع</a>
-                    <a href="#owner">صاحب المتجر</a>
-                    <a href="#Testimonials">آراء العملاء</a>
+                    <h3>متاجرنا</h3>
+                    <a href="alrafaha.html"><i class="fas fa-cubes"></i> عالم الرفاهة للألعاب</a>
+                    <a href="marathon.html"><i class="fas fa-bolt"></i> ماراثون للمعدات الرياضية</a>
+                    <a href="https://www.arafaha.store/" target="_blank" rel="noopener"><i class="fas fa-globe"></i> المتجر الإلكتروني</a>
                 </div>
                 <div class="footer-section">
-                    <h3>الفرع الأول</h3>
-                    <p><i class="fas fa-map-marker-alt"></i> الزاوية، شارع الضمان</p>
-                    <p><i class="fas fa-phone"></i> <span dir="ltr">+218 92-1100108</span></p>
-                    <p><i class="fas fa-envelope"></i> zawiaalsport@gmail.com</p>
+                    <h3>روابط الشركة</h3>
+                    <a href="#company-info">بيانات الشركة</a>
+                    <a href="#divisions">متاجرنا</a>
                 </div>
                 <div class="footer-section">
-                    <h3>الفرع الثاني</h3>
-                    <p><i class="fas fa-map-marker-alt"></i> الزاوية، جوددائم الطريق الساحلي</p>
+                    <h3>التواصل المباشر</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> الزاوية، ليبيا</p>
                     <p><i class="fas fa-phone"></i> <span dir="ltr">+218 92-1100108</span></p>
                     <p><i class="fas fa-envelope"></i> zawiaalsport@gmail.com</p>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2026 عالم الرفاهة للألعاب. جميع الحقوق محفوظة.</p>
+                <p>&copy; 2026 شركة زاوية الرياضة لاستيراد المعدات الرياضية والترفيهية والألعاب. جميع الحقوق محفوظة.</p>
             </div>
         </div>
     </footer>

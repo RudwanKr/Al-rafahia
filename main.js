@@ -253,38 +253,79 @@ document.addEventListener("DOMContentLoaded", function () {
 
   const heroCategoryCards = document.querySelectorAll("[data-hero-card]");
   if (heroCategoryCards.length >= 2) {
-    const heroCategories = [
-      {
-        title: "طائرات وتحكم",
-        subtitle: "أحدث موديلات الدرون",
-        icon: "fas fa-helicopter",
-        bg: "bg-blue",
-      },
-      {
-        title: "ألعاب العائلة",
-        subtitle: "متعة لكل الأعمار",
-        icon: "fas fa-chess",
-        bg: "bg-yellow",
-      },
-      {
-        title: "مسابح الصيف",
-        subtitle: "مسابح Intex ولوازم الشاطئ",
-        icon: "fas fa-water",
-        bg: "bg-blue",
-      },
-      {
-        title: "ألعاب تفاعلية",
-        subtitle: "ذكاء وحركة للأطفال",
-        icon: "fas fa-music",
-        bg: "bg-green",
-      },
-      {
-        title: "دراجات أطفال",
-        subtitle: "مقاسات وتصاميم متنوعة",
-        icon: "fas fa-bicycle",
-        bg: "bg-red",
-      },
-    ];
+    const heroMode = document.body.dataset.heroMode || "toys";
+    const heroCategories =
+      heroMode === "sports"
+        ? [
+            {
+              title: "اللياقة والجيم",
+              subtitle: "أجهزة كارديو وأوزان احترافية",
+              icon: "fas fa-dumbbell",
+              bg: "bg-red",
+            },
+            {
+              title: "الرياضات الجماعية",
+              subtitle: "كرة قدم، سلة وطائرة",
+              icon: "fas fa-futbol",
+              bg: "bg-dark",
+            },
+            {
+              title: "الرياضات القتالية",
+              subtitle: "ملاكمة، تايكوندو وMMA",
+              icon: "fas fa-fist-raised",
+              bg: "bg-red",
+            },
+            {
+              title: "غرفة الألعاب",
+              subtitle: "بلياردو، سنوكر وتنس طاولة",
+              icon: "fas fa-table-tennis",
+              bg: "bg-dark",
+            },
+            {
+              title: "التخييم والصيد",
+              subtitle: "خيام ومستلزمات الرحلات",
+              icon: "fas fa-campground",
+              bg: "bg-red",
+            },
+            {
+              title: "الكؤوس والميداليات",
+              subtitle: "جوائز البطولات والأندية",
+              icon: "fas fa-trophy",
+              bg: "bg-dark",
+            },
+          ]
+        : [
+            {
+              title: "طائرات وتحكم",
+              subtitle: "أحدث موديلات الدرون",
+              icon: "fas fa-helicopter",
+              bg: "bg-blue",
+            },
+            {
+              title: "ألعاب العائلة",
+              subtitle: "متعة لكل الأعمار",
+              icon: "fas fa-chess",
+              bg: "bg-yellow",
+            },
+            {
+              title: "مسابح الصيف",
+              subtitle: "مسابح Intex ولوازم الشاطئ",
+              icon: "fas fa-water",
+              bg: "bg-blue",
+            },
+            {
+              title: "ألعاب تفاعلية",
+              subtitle: "ذكاء وحركة للأطفال",
+              icon: "fas fa-music",
+              bg: "bg-green",
+            },
+            {
+              title: "دراجات أطفال",
+              subtitle: "مقاسات وتصاميم متنوعة",
+              icon: "fas fa-bicycle",
+              bg: "bg-red",
+            },
+          ];
 
     let activeIndices = [0, 1];
 
@@ -344,14 +385,16 @@ document.addEventListener("DOMContentLoaded", function () {
 
     setInterval(shuffleHeroCards, 5000);
 
-    // Click floating card to jump to products showcase
+    // Click floating card to jump to products/categories showcase
     heroCategoryCards.forEach((card) => {
       card.addEventListener("click", () => {
-        const productsSec = document.getElementById("products");
-        if (!productsSec) return;
+        const targetSec =
+          document.getElementById("products") ||
+          document.getElementById("categories");
+        if (!targetSec) return;
         const offset = header ? header.offsetHeight + 10 : 80;
         window.scrollTo({
-          top: productsSec.offsetTop - offset,
+          top: targetSec.offsetTop - offset,
           behavior: prefersReducedMotion ? "auto" : "smooth",
         });
       });
@@ -708,7 +751,9 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  loadRemoteReviews();
+  if (document.getElementById("reviewsGrid")) {
+    loadRemoteReviews();
+  }
 
   // ---- Toast Notification ----
   function showMessage(message, type) {

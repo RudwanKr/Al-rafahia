@@ -1,91 +1,447 @@
 document.addEventListener("DOMContentLoaded", function () {
+  const prefersReducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
   // ==============================
-  // HEADER & NAVIGATION
+  // HEADER, PROGRESS & NAVIGATION
   // ==============================
 
   const header = document.getElementById("header");
   const navMenu = document.getElementById("navMenu");
+  const navBackdrop = document.getElementById("navBackdrop");
   const mobileMenuToggle = document.getElementById("mobileMenuToggle");
+  const mobileMenuClose = document.getElementById("mobileMenuClose");
   const navLinks = document.querySelectorAll(".nav-link");
+  const scrollProgress = document.getElementById("scrollProgress");
+  const backToTop = document.getElementById("backToTop");
+  const sections = document.querySelectorAll("section[id]");
 
-  // ---- Sticky Header ----
-  window.addEventListener("scroll", function () {
-    header.classList.toggle("scrolled", window.pageYOffset > 100);
-  });
+  function setMenuOpen(isOpen) {
+    if (!navMenu || !mobileMenuToggle) return;
+    navMenu.classList.toggle("active", isOpen);
+    if (navBackdrop) navBackdrop.classList.toggle("active", isOpen);
+    document.body.style.overflow = isOpen ? "hidden" : "";
+    mobileMenuToggle.setAttribute("aria-expanded", String(isOpen));
+    const icon = mobileMenuToggle.querySelector("i");
+    if (icon) {
+      icon.classList.toggle("fa-bars", !isOpen);
+      icon.classList.toggle("fa-times", isOpen);
+    }
+  }
 
-  // ---- Mobile Menu Toggle ----
-  mobileMenuToggle.addEventListener("click", function () {
-    navMenu.classList.toggle("active");
-    const icon = this.querySelector("i");
-    icon.classList.toggle("fa-bars");
-    icon.classList.toggle("fa-times");
-  });
+  if (mobileMenuToggle) {
+    mobileMenuToggle.addEventListener("click", function () {
+      const isOpen = !navMenu.classList.contains("active");
+      setMenuOpen(isOpen);
+    });
+  }
 
-  document.addEventListener("click", function (event) {
-    if (
-      !navMenu.contains(event.target) &&
-      !mobileMenuToggle.contains(event.target) &&
-      navMenu.classList.contains("active")
-    ) {
-      navMenu.classList.remove("active");
-      const icon = mobileMenuToggle.querySelector("i");
-      icon.classList.remove("fa-times");
-      icon.classList.add("fa-bars");
+  if (mobileMenuClose) {
+    mobileMenuClose.addEventListener("click", () => setMenuOpen(false));
+  }
+
+  if (navBackdrop) {
+    navBackdrop.addEventListener("click", () => setMenuOpen(false));
+  }
+
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 960 && navMenu && navMenu.classList.contains("active")) {
+      setMenuOpen(false);
     }
   });
 
-  // ---- Smooth Scroll ----
-  navLinks.forEach((link) => {
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && navMenu && navMenu.classList.contains("active")) {
+      setMenuOpen(false);
+    }
+  });
+
+  // Smooth Scroll for Anchor Links (including logo & drawer logo)
+  document.querySelectorAll('.nav-link, .logo, .drawer-logo').forEach((link) => {
     link.addEventListener("click", function (e) {
-      if (!this.getAttribute("href").startsWith("#")) return;
+      const href = this.getAttribute("href");
+      if (!href || !href.startsWith("#")) return;
       e.preventDefault();
-      const target = document.querySelector(this.getAttribute("href"));
+      const target = document.querySelector(href);
       if (!target) return;
-      navMenu.classList.remove("active");
+      setMenuOpen(false);
+      const offset = header ? header.offsetHeight + 10 : 80;
       window.scrollTo({
-        top: target.offsetTop - header.offsetHeight,
-        behavior: "smooth",
+        top: target.offsetTop - offset,
+        behavior: prefersReducedMotion ? "auto" : "smooth",
       });
     });
   });
 
-  // ---- Active Nav Link on Scroll ----
-  const sections = document.querySelectorAll("section[id]");
+  // Combined Scroll Handler (throttled via rAF)
+  let scrollTicking = false;
+  function onScroll() {
+    const scrollY = window.pageYOffset || document.documentElement.scrollTop;
 
-  window.addEventListener("scroll", function () {
+    if (header) {
+      header.classList.toggle("scrolled", scrollY > 60);
+    }
+
+    if (backToTop) {
+      backToTop.classList.toggle("visible", scrollY > 500);
+    }
+
+    if (scrollProgress) {
+      const docHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, (scrollY / docHeight) * 100) : 0;
+      scrollProgress.style.width = `${pct}%`;
+    }
+
     let current = "";
+    const offset = (header ? header.offsetHeight : 80) + 120;
     sections.forEach((section) => {
-      if (pageYOffset >= section.offsetTop - header.offsetHeight - 100) {
+      if (scrollY >= section.offsetTop - offset) {
         current = section.getAttribute("id");
       }
     });
+
     navLinks.forEach((link) => {
-      link.classList.toggle(
-        "active",
-        link.getAttribute("href") === `#${current}`,
+      const href = link.getAttribute("href");
+      if (href && href.startsWith("#")) {
+        link.classList.toggle("active", href === `#${current}`);
+      }
+    });
+
+    scrollTicking = false;
+  }
+
+  window.addEventListener(
+    "scroll",
+    function () {
+      if (!scrollTicking) {
+        window.requestAnimationFrame(onScroll);
+        scrollTicking = true;
+      }
+    },
+    { passive: true }
+  );
+  onScroll();
+
+  if (backToTop) {
+    backToTop.addEventListener("click", () => {
+      window.scrollTo({
+        top: 0,
+        behavior: prefersReducedMotion ? "auto" : "smooth",
+      });
+    });
+  }
+
+  // ==============================
+  // SCROLL REVEAL ANIMATIONS
+  // ==============================
+
+  const revealEls = document.querySelectorAll(".reveal-up, .reveal-scale");
+  if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+    revealEls.forEach((el) => el.classList.add("visible"));
+  } else {
+    const revealObserver = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const delay = Number(entry.target.dataset.delay || 0);
+            if (delay > 0) {
+              entry.target.style.transitionDelay = `${delay}ms`;
+            }
+            entry.target.classList.add("visible");
+            obs.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+    );
+
+    revealEls.forEach((el) => revealObserver.observe(el));
+  }
+
+  // ==============================
+  // ANIMATED STAT COUNTERS
+  // ==============================
+
+  const statNums = document.querySelectorAll(".stat-num[data-count]");
+  function animateCounter(el) {
+    const target = Number(el.dataset.count || 0);
+    const prefix = el.dataset.prefix || "";
+    const suffix = el.dataset.suffix || "";
+
+    if (prefersReducedMotion) {
+      el.textContent = `${prefix}${target}${suffix}`;
+      return;
+    }
+
+    const duration = 1100;
+    const startTime = performance.now();
+
+    function step(now) {
+      const progress = Math.min(1, (now - startTime) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const current = Math.round(eased * target);
+      el.textContent = `${prefix}${current}${suffix}`;
+      if (progress < 1) {
+        requestAnimationFrame(step);
+      }
+    }
+    requestAnimationFrame(step);
+  }
+
+  if (statNums.length) {
+    if ("IntersectionObserver" in window && !prefersReducedMotion) {
+      const counterObserver = new IntersectionObserver(
+        (entries, obs) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              animateCounter(entry.target);
+              obs.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.4 }
       );
+      statNums.forEach((el) => counterObserver.observe(el));
+    } else {
+      statNums.forEach(animateCounter);
+    }
+  }
+
+  // ==============================
+  // PARALLAX FLOATING TOY BLOCKS
+  // ==============================
+
+  const parallaxItems = document.querySelectorAll(".shape-parallax[data-speed]");
+  if (!prefersReducedMotion && parallaxItems.length && window.matchMedia("(pointer: fine)").matches) {
+    window.addEventListener(
+      "mousemove",
+      function (e) {
+        const mx = e.clientX / window.innerWidth - 0.5;
+        const my = e.clientY / window.innerHeight - 0.5;
+        parallaxItems.forEach((item) => {
+          const speed = Number(item.dataset.speed || 15);
+          item.style.transform = `translate3d(${mx * speed}px, ${my * speed}px, 0)`;
+        });
+      },
+      { passive: true }
+    );
+  }
+
+  // ==============================
+  // SUBTLE 3D TILT ON CARDS
+  // ==============================
+
+  if (!prefersReducedMotion && window.matchMedia("(pointer: fine)").matches) {
+    document.querySelectorAll("[data-tilt]").forEach((card) => {
+      card.addEventListener("mousemove", function (e) {
+        const rect = this.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        this.style.transform = `perspective(900px) rotateX(${(-y * 5).toFixed(2)}deg) rotateY(${(x * 5).toFixed(2)}deg) translateY(-6px)`;
+      });
+      card.addEventListener("mouseleave", function () {
+        this.style.transform = "";
+      });
+    });
+  }
+
+  // ==============================
+  // HERO FLOATING CATEGORIES SHUFFLE
+  // ==============================
+
+  const heroCategoryCards = document.querySelectorAll("[data-hero-card]");
+  if (heroCategoryCards.length >= 2) {
+    const heroCategories = [
+      {
+        title: "طائرات وتحكم",
+        subtitle: "أحدث موديلات الدرون",
+        icon: "fas fa-helicopter",
+        bg: "bg-blue",
+      },
+      {
+        title: "ألعاب العائلة",
+        subtitle: "متعة لكل الأعمار",
+        icon: "fas fa-chess",
+        bg: "bg-yellow",
+      },
+      {
+        title: "مسابح الصيف",
+        subtitle: "مسابح Intex ولوازم الشاطئ",
+        icon: "fas fa-water",
+        bg: "bg-blue",
+      },
+      {
+        title: "ألعاب تفاعلية",
+        subtitle: "ذكاء وحركة للأطفال",
+        icon: "fas fa-music",
+        bg: "bg-green",
+      },
+      {
+        title: "دراجات أطفال",
+        subtitle: "مقاسات وتصاميم متنوعة",
+        icon: "fas fa-bicycle",
+        bg: "bg-red",
+      },
+    ];
+
+    let activeIndices = [0, 1];
+
+    function pickNextPair() {
+      const pool = heroCategories
+        .map((_, idx) => idx)
+        .filter((idx) => !activeIndices.includes(idx));
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+      if (pool.length >= 2) {
+        return [pool[0], pool[1]];
+      }
+      const fallback = Math.floor(Math.random() * heroCategories.length);
+      return [pool[0], fallback === pool[0] ? (pool[0] + 1) % heroCategories.length : fallback];
+    }
+
+    function applyCategoryToCard(card, cat) {
+      const iconWrap = card.querySelector(".float-icon");
+      const iconEl = card.querySelector(".float-icon i");
+      const titleEl = card.querySelector(".float-text strong");
+      const subEl = card.querySelector(".float-text span");
+
+      if (iconWrap) {
+        iconWrap.className = `float-icon ${cat.bg}`;
+      }
+      if (iconEl) {
+        iconEl.className = cat.icon;
+      }
+      if (titleEl) titleEl.textContent = cat.title;
+      if (subEl) subEl.textContent = cat.subtitle;
+    }
+
+    function shuffleHeroCards() {
+      if (document.hidden) return;
+      const nextPair = pickNextPair();
+      activeIndices = nextPair;
+
+      heroCategoryCards.forEach((card, slot) => {
+        const cat = heroCategories[nextPair[slot]];
+        const delay = slot * 160;
+
+        setTimeout(() => {
+          if (prefersReducedMotion) {
+            applyCategoryToCard(card, cat);
+            return;
+          }
+          card.classList.add("is-swapping");
+          setTimeout(() => {
+            applyCategoryToCard(card, cat);
+            card.classList.remove("is-swapping");
+          }, 260);
+        }, delay);
+      });
+    }
+
+    setInterval(shuffleHeroCards, 5000);
+
+    // Click floating card to jump to products showcase
+    heroCategoryCards.forEach((card) => {
+      card.addEventListener("click", () => {
+        const productsSec = document.getElementById("products");
+        if (!productsSec) return;
+        const offset = header ? header.offsetHeight + 10 : 80;
+        window.scrollTo({
+          top: productsSec.offsetTop - offset,
+          behavior: prefersReducedMotion ? "auto" : "smooth",
+        });
+      });
+    });
+  }
+
+  // ==============================
+  // LIVE BRANCH OPEN/CLOSED STATUS
+  // ==============================
+
+  function updateBranchStatus() {
+    const badges = document.querySelectorAll("[data-branch-status]");
+    if (!badges.length) return;
+
+    try {
+      const now = new Date();
+      const parts = new Intl.DateTimeFormat("en-US", {
+        timeZone: "Africa/Tripoli",
+        weekday: "short",
+        hour: "2-digit",
+        hour12: false,
+      }).formatToParts(now);
+
+      const weekday = parts.find((p) => p.type === "weekday")?.value || "";
+      const hour = Number(parts.find((p) => p.type === "hour")?.value || 0);
+
+      // Sat-Thu: 9:00 - 23:00 | Fri: 14:00 - 23:00
+      const isFriday = weekday === "Fri";
+      const openHour = isFriday ? 14 : 9;
+      const isOpen = hour >= openHour && hour < 23;
+
+      badges.forEach((badge) => {
+        badge.classList.toggle("is-open", isOpen);
+        badge.classList.toggle("is-closed", !isOpen);
+        const textEl = badge.querySelector(".status-text");
+        if (textEl) {
+          textEl.textContent = isOpen ? "مفتوح الآن" : "مغلق حالياً";
+        }
+      });
+    } catch (_) {
+      badges.forEach((badge) => {
+        const textEl = badge.querySelector(".status-text");
+        if (textEl) textEl.textContent = "مفتوح يومياً";
+      });
+    }
+  }
+  updateBranchStatus();
+
+  // ==============================
+  // BUTTON RIPPLE EFFECT
+  // ==============================
+
+  if (!prefersReducedMotion) {
+    document.querySelectorAll(".btn").forEach((button) => {
+      button.addEventListener("click", function (e) {
+        const ripple = document.createElement("span");
+        const rect = this.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height);
+        ripple.style.cssText = `
+          position: absolute; width: ${size}px; height: ${size}px;
+          border-radius: 50%; background: rgba(255,255,255,0.4);
+          top: ${e.clientY - rect.top - size / 2}px;
+          left: ${e.clientX - rect.left - size / 2}px;
+          pointer-events: none; animation: ripple 0.55s ease-out;
+        `;
+        this.appendChild(ripple);
+        setTimeout(() => ripple.remove(), 550);
+      });
+    });
+
+    const rippleStyle = document.createElement("style");
+    rippleStyle.textContent = `@keyframes ripple { from { transform: scale(0); opacity: 0.7; } to { transform: scale(2.2); opacity: 0; } }`;
+    document.head.appendChild(rippleStyle);
+  }
+
+  // ==============================
+  // PRODUCT CARD CLICK
+  // ==============================
+
+  document.querySelectorAll(".product-card").forEach((card) => {
+    card.addEventListener("click", function () {
+      const url = this.dataset.url;
+      if (url) {
+        window.open(url, "_blank", "noopener");
+      }
     });
   });
 
   // ==============================
-  // SCROLL ANIMATIONS
-  // ==============================
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-        }
-      });
-    },
-    { threshold: 0.1, rootMargin: "0px 0px -50px 0px" },
-  );
-
-  document.querySelectorAll(".fade-in").forEach((el) => observer.observe(el));
-
-  // ==============================
-  // REVIEWS SYSTEM
+  // REVIEWS SYSTEM (Google Sheet Backend)
   // ==============================
 
   const SCRIPT_URL =
@@ -95,7 +451,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const avatarColors = [
     "#E11F14",
     "#00B3E9",
-    "#FCC819",
+    "#D9A700",
     "#51C348",
     "#9C27B0",
     "#FF5722",
@@ -106,9 +462,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   const ratingText = document.getElementById("ratingText");
   const commentForm = document.getElementById("commentForm");
-  const commentSuccess = document.getElementById("commentSuccess");
 
-  // ---- Helpers ----
   function starsHTML(rating, size) {
     let html = "";
     for (let i = 1; i <= 5; i++) {
@@ -127,7 +481,7 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   function initials(name) {
-    return name.trim().charAt(0);
+    return (name || "م").trim().charAt(0);
   }
 
   function computeAvg() {
@@ -142,7 +496,12 @@ document.addEventListener("DOMContentLoaded", function () {
     if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
-  // ---- Render Summary ----
+  function escapeHTML(str) {
+    const div = document.createElement("div");
+    div.textContent = str == null ? "" : String(str);
+    return div.innerHTML;
+  }
+
   function renderSummary() {
     const avg = computeAvg();
     const el = (id) => document.getElementById(id);
@@ -181,31 +540,31 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 
-  // ---- Render Review Card ----
   function reviewCardHTML(review, idx) {
-    const colorIdx = (review.name.charCodeAt(0) + idx) % avatarColors.length;
+    const safeName = escapeHTML(review.name || "مجهول");
+    const safeComment = escapeHTML(review.comment || "");
+    const colorIdx = (safeName.charCodeAt(0) + idx) % avatarColors.length;
     return `
       <div class="review-card" style="animation-delay:${(idx % REVIEWS_PER_PAGE) * 0.07}s">
         <div class="review-card-header">
-          <div class="review-avatar" style="background:${avatarColors[colorIdx]};">${initials(review.name)}</div>
+          <div class="review-avatar" style="background:${avatarColors[colorIdx]};">${escapeHTML(initials(review.name))}</div>
           <div class="review-card-meta">
-            <div class="review-card-name">${review.name}</div>
+            <div class="review-card-name">${safeName}</div>
             <div class="review-card-stars">${starsHTML(Number(review.rating))}</div>
           </div>
-          <div class="review-card-date">${formatDate(review.date)}</div>
+          <div class="review-card-date">${escapeHTML(formatDate(review.date))}</div>
         </div>
-        <p class="review-card-text">${review.comment}</p>
+        <p class="review-card-text">${safeComment}</p>
       </div>`;
   }
 
-  // ---- Render Reviews Grid ----
   function renderReviews() {
     const grid = document.getElementById("reviewsGrid");
     if (!grid) return;
 
     if (!allReviews.length) {
       grid.innerHTML =
-        '<p style="text-align:center;grid-column:1/-1;padding:2rem;color:#666;">لا توجد تقييمات متاح حالياً.</p>';
+        '<p style="text-align:center;grid-column:1/-1;padding:2rem;color:rgba(255,255,255,0.7);">لا توجد تقييمات متاحة حالياً. كن أول من يشاركنا رأيه!</p>';
       return;
     }
 
@@ -215,12 +574,11 @@ document.addEventListener("DOMContentLoaded", function () {
       .map((r, i) => reviewCardHTML(r, i))
       .join("");
 
-    // Pagination
     const totalPages = Math.ceil(allReviews.length / REVIEWS_PER_PAGE);
     const pag = document.getElementById("reviewsPagination");
-    if (!pag || totalPages <= 1) return;
-
+    if (!pag) return;
     pag.innerHTML = "";
+    if (totalPages <= 1) return;
 
     const pageBtn = (label, cls, disabled, cb) => {
       const btn = document.createElement("button");
@@ -242,7 +600,7 @@ document.addEventListener("DOMContentLoaded", function () {
           renderReviews();
           scrollToReviews();
         }
-      },
+      }
     );
 
     for (let p = 1; p <= totalPages; p++) {
@@ -268,7 +626,7 @@ document.addEventListener("DOMContentLoaded", function () {
           currentPage = pg;
           renderReviews();
           scrollToReviews();
-        })(p),
+        })(p)
       );
     }
 
@@ -282,11 +640,10 @@ document.addEventListener("DOMContentLoaded", function () {
           renderReviews();
           scrollToReviews();
         }
-      },
+      }
     );
   }
 
-  // ---- Load Remote Reviews ----
   async function loadRemoteReviews() {
     try {
       const res = await fetch(SCRIPT_URL);
@@ -302,15 +659,14 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 
-  // ---- Star Rating Input ----
   document.querySelectorAll('input[name="rating"]').forEach((input) => {
     input.addEventListener("change", function () {
-      if (ratingText)
+      if (ratingText) {
         ratingText.textContent = `${ratingLabels[this.value]} (${this.value}/5)`;
+      }
     });
   });
 
-  // ---- Form Submit ----
   if (commentForm) {
     commentForm.addEventListener("submit", async function (e) {
       e.preventDefault();
@@ -339,7 +695,7 @@ document.addEventListener("DOMContentLoaded", function () {
           body: JSON.stringify({
             name,
             comment,
-            rating: parseInt(sel.value),
+            rating: parseInt(sel.value, 10),
             date: new Date().toISOString().slice(0, 10),
           }),
         });
@@ -359,103 +715,23 @@ document.addEventListener("DOMContentLoaded", function () {
     const msg = document.createElement("div");
     msg.style.cssText = `
       position: fixed; top: 100px; right: 20px; padding: 1rem 1.5rem;
-      border-radius: 0.5rem; color: white; font-weight: 600; z-index: 10000;
-      background: ${type === "success" ? "linear-gradient(135deg,#10B981,#14B8A6)" : "linear-gradient(135deg,#EF4444,#DC2626)"};
-      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      border-radius: 0.75rem; color: white; font-weight: 700; z-index: 10000;
+      background: ${type === "success" ? "linear-gradient(135deg,#10B981,#14B8A6)" : "linear-gradient(135deg,#E11F14,#B5160E)"};
+      box-shadow: 0 12px 28px rgba(0,0,0,0.22);
       animation: slideInRight 0.3s ease; max-width: 300px;
     `;
     msg.textContent = message;
     document.body.appendChild(msg);
     setTimeout(() => {
       msg.style.animation = "slideOutRight 0.3s ease";
-      setTimeout(() => document.body.removeChild(msg), 300);
+      setTimeout(() => msg.remove(), 300);
     }, 3000);
   }
 
-  // Inject toast keyframes
   const toastStyle = document.createElement("style");
   toastStyle.textContent = `
     @keyframes slideInRight { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
     @keyframes slideOutRight { from { transform: translateX(0); opacity: 1; } to { transform: translateX(100%); opacity: 0; } }
   `;
   document.head.appendChild(toastStyle);
-
-  // ==============================
-  // BRANCH CARDS
-  // ==============================
-
-  document.querySelectorAll(".branch-card").forEach((card) => {
-    card.addEventListener("mouseenter", function () {
-      this.style.transform = "translateY(-15px)";
-    });
-    card.addEventListener("mouseleave", function () {
-      this.style.transform = "translateY(0)";
-    });
-  });
-
-  // ==============================
-  // PARALLAX HERO SHAPES
-  // ==============================
-
-  const heroShapes = document.querySelectorAll(".shape");
-  window.addEventListener("mousemove", function (e) {
-    const mx = e.clientX / window.innerWidth - 0.5;
-    const my = e.clientY / window.innerHeight - 0.5;
-    heroShapes.forEach((shape, i) => {
-      const s = (i + 1) * 5;
-      shape.style.transform = `translate(${mx * s}px, ${my * s}px)`;
-    });
-  });
-
-  // ==============================
-  // BUTTON RIPPLE EFFECT
-  // ==============================
-
-  document.querySelectorAll(".btn").forEach((button) => {
-    button.addEventListener("click", function (e) {
-      const ripple = document.createElement("span");
-      const rect = this.getBoundingClientRect();
-      const size = Math.max(rect.width, rect.height);
-      ripple.style.cssText = `
-        position: absolute; width: ${size}px; height: ${size}px;
-        border-radius: 50%; background: rgba(255,255,255,0.5);
-        top: ${e.clientY - rect.top - size / 2}px;
-        left: ${e.clientX - rect.left - size / 2}px;
-        pointer-events: none; animation: ripple 0.6s ease-out;
-      `;
-      this.appendChild(ripple);
-      setTimeout(() => ripple.remove(), 600);
-    });
-  });
-
-  const rippleStyle = document.createElement("style");
-  rippleStyle.textContent = `@keyframes ripple { to { transform: scale(2); opacity: 0; } }`;
-  document.head.appendChild(rippleStyle);
-
-  // ==============================
-  // LOADING ANIMATION
-  // ==============================
-
-  window.addEventListener("load", function () {
-    document.body.style.opacity = "0";
-    setTimeout(() => {
-      document.body.style.transition = "opacity 0.5s ease";
-      document.body.style.opacity = "1";
-    }, 100);
-  });
-
-  // ==============================
-  // PRODUCT CARD CLICK
-  // ==============================
-
-  document.querySelectorAll(".product-card").forEach((card) => {
-    card.addEventListener("click", function () {
-      const url = this.dataset.url;
-      if (url) {
-        window.open(url, "_blank");
-      }
-    });
-  });
-
-  console.log("🧸 الرفاهية للألعاب - Landing Page Loaded Successfully!");
 });

@@ -3260,3 +3260,263 @@ a {
     max-width: 100%;
     padding: 0.3rem 0.6rem;
 }
+
+/* === COMPANY HERO DIAGONAL SPLIT SHOWCASE === */
+.split-photo-wrap {
+    position: relative;
+    background: #141414;
+}
+
+.split-half {
+    position: absolute;
+    inset: 0;
+    display: block;
+    overflow: hidden;
+    text-decoration: none;
+}
+
+.split-toys {
+    clip-path: polygon(58% 0, 100% 0, 100% 100%, 42% 100%);
+    z-index: 1;
+}
+
+.split-sports {
+    clip-path: polygon(0 0, 58% 0, 42% 100%, 0 100%);
+    z-index: 1;
+}
+
+.split-half img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.7s var(--ease-spring), filter 0.35s ease;
+}
+
+.split-toys img {
+    object-position: center;
+}
+
+.split-sports img {
+    object-position: center;
+}
+
+.split-half:hover img {
+    transform: scale(1.07);
+}
+
+.split-pane-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+}
+
+.split-toys .split-pane-overlay {
+    background: linear-gradient(135deg, rgba(0, 179, 233, 0.24) 0%, rgba(225, 31, 20, 0.16) 100%);
+}
+
+.split-sports .split-pane-overlay {
+    background: linear-gradient(135deg, rgba(20, 20, 20, 0.35) 0%, rgba(230, 30, 37, 0.24) 100%);
+}
+
+.split-half:hover .split-pane-overlay {
+    opacity: 0.45;
+}
+
+.split-diagonal-divider {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    background: linear-gradient(180deg, #FA0000 0%, #FFFFFF 50%, #00B3E9 100%);
+    clip-path: polygon(57.2% 0, 58.8% 0, 42.8% 100%, 41.2% 100%);
+    box-shadow: 0 0 18px rgba(0, 0, 0, 0.45);
+}
+
+.split-float-link {
+    text-decoration: none;
+    color: var(--color-ink);
+}
+
+.float-brand-icon {
+    padding: 0;
+    overflow: hidden;
+    background: var(--color-white);
+    border: 1.5px solid var(--color-border);
+}
+
+.float-brand-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* === SIMPLIFIED COMPANY LOCATION & CONTACT HUB === */
+.company-hub-section {
+    background: var(--color-paper);
+}
+
+.company-hub-card {
+    background: var(--color-white);
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    padding: 2rem;
+    box-shadow: var(--shadow-lg);
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 2.25rem;
+    align-items: stretch;
+}
+
+.company-hub-details {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.hub-badge {
+    display: inline-flex;
+    align-self: flex-start;
+    padding: 0.3rem 0.9rem;
+    border-radius: var(--radius-full);
+    background: #FFEFEF;
+    color: #C20000;
+    font-size: 0.82rem;
+    font-weight: 800;
+    margin-bottom: 0.9rem;
+}
+
+.company-hub-details h3 {
+    font-size: clamp(1.35rem, 2.3vw, 1.75rem);
+    margin-bottom: 0.65rem;
+}
+
+.hub-desc {
+    font-size: 0.96rem;
+    margin-bottom: 1.35rem;
+}
+
+.company-contact-list {
+    display: flex;
+    flex-direction: column;
+    border-top: 1.5px solid var(--color-border);
+    margin-bottom: 1.5rem;
+}
+
+.company-contact-row {
+    display: flex;
+    align-items: center;
+    gap: 0.95rem;
+    padding: 0.85rem 0;
+    border-bottom: 1.5px solid var(--color-border);
+}
+
+.contact-row-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 0.85rem;
+    background: #FFEFEF;
+    color: #FA0000;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.05rem;
+    flex-shrink: 0;
+}
+
+.contact-row-icon.is-whatsapp {
+    background: #EAFBF0;
+    color: #16A34A;
+}
+
+.contact-row-label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--color-gray);
+}
+
+.contact-row-val {
+    font-size: 0.98rem;
+    font-weight: 800;
+    color: var(--color-ink);
+}
+
+.hub-cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.hub-cta-row .btn-website {
+    background: #1D1E1C;
+    color: #FFFFFF;
+    box-shadow: 0 5px 0 #000000;
+}
+
+.hub-cta-row .btn-website:hover {
+    box-shadow: 0 8px 0 #000000;
+}
+
+.company-hub-map {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+}
+
+.company-map-frame {
+    flex: 1;
+    min-height: 310px;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 2px solid var(--color-border);
+    background: var(--color-surface);
+}
+
+/* === MARATHON TESTIMONIALS THEME === */
+.marathon-testimonials {
+    background: linear-gradient(165deg, #161616 0%, #0B0B0B 100%);
+}
+
+.marathon-testimonials .kicker-dark {
+    color: #FFFFFF;
+    background: rgba(230, 30, 37, 0.22);
+    border-color: rgba(230, 30, 37, 0.45);
+}
+
+.marathon-testimonials .comment-submit-btn {
+    background: #E61E25;
+    box-shadow: 0 5px 0 #A51117, 0 12px 24px rgba(230, 30, 37, 0.34);
+}
+
+.marathon-testimonials .review-card {
+    border-top-color: #E61E25;
+}
+
+.marathon-testimonials .pag-btn.pag-active {
+    background: #E61E25;
+    border-color: #E61E25;
+}
+
+@media (max-width: 960px) {
+    .company-hub-card {
+        grid-template-columns: 1fr;
+        padding: 1.5rem;
+    }
+
+    .company-map-frame {
+        min-height: 260px;
+    }
+}
+
+@media (max-width: 540px) {
+    .hub-cta-row {
+        flex-direction: column;
+    }
+
+    .hub-cta-row .btn {
+        width: 100%;
+    }
+}

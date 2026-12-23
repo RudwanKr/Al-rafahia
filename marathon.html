@@ -37,22 +37,17 @@
                     </div>
 
                     <ul class="nav-links-list">
-                        <li><a href="index.html" class="nav-link"><img src="assets/images/brand/company-favicon.png" alt="" class="brand-inline-icon"> الشركة الأم</a></li>
                         <li><a href="#home" class="nav-link active">الرئيسية</a></li>
                         <li><a href="#about" class="nav-link">عن ماراثون</a></li>
                         <li><a href="#categories" class="nav-link">الأقسام</a></li>
                         <li><a href="#branches" class="nav-link">موقع الفرع</a></li>
-                        <li><a href="alrafaha.html" class="nav-link nav-store-logo-btn" aria-label="عالم الرفاهة للألعاب" title="عالم الرفاهة للألعاب"><img src="assets/images/brand/arafaha-touch-icon.png" alt="عالم الرفاهة للألعاب"></a></li>
+                        <li><a href="#Testimonials" class="nav-link">آراء العملاء</a></li>
                     </ul>
 
                     <div class="nav-actions">
                         <a href="https://marathonsport.store/" target="_blank" rel="noopener" class="nav-link nav-website-link marathon-store-link">
                             <i class="fas fa-shopping-bag"></i>
                             <span>المتجر الإلكتروني</span>
-                        </a>
-                        <a href="https://wa.me/218921100108" target="_blank" rel="noopener" class="nav-link btn btn-gradient">
-                            <i class="fab fa-whatsapp"></i>
-                            <span>تواصل معنا</span>
                         </a>
                     </div>
                 </div>
@@ -435,6 +430,90 @@
         </div>
     </section>
 
+    <!-- Comment & Rating Section (Separate Google Sheet URL for Marathon Sport) -->
+    <section class="comment-section marathon-testimonials" id="Testimonials" data-reviews-url="">
+        <div class="container">
+            <div class="comment-section-header reveal-up">
+                <span class="section-kicker kicker-dark">آراء عملائنا</span>
+                <h2 class="review-title">شاركنا رأيك في ماراثون سبورت</h2>
+                <p class="comment-section-subtitle">تقييمك وملاحظاتك تساعدنا على تقديم أفضل المعدات الرياضية دائماً</p>
+            </div>
+
+            <!-- Reviews Hub Layout: Summary + Form side-by-side on desktop -->
+            <div class="reviews-hub">
+                <!-- Summary Card -->
+                <div class="reviews-summary reveal-up">
+                    <div class="reviews-summary-score">
+                        <span class="reviews-big-score" id="avgScore">0.0</span>
+                        <div class="reviews-stars-avg" id="avgStars"></div>
+                        <span class="reviews-total-count" id="totalCount">0 تقييم</span>
+                    </div>
+                    <div class="reviews-bars" id="reviewsBars"></div>
+                </div>
+
+                <!-- Form Card -->
+                <div class="comment-form-wrapper reveal-up" data-delay="100">
+                    <form class="comment-form" id="commentForm">
+                        <div class="form-group">
+                            <label for="commentName" class="form-label">
+                                <i class="fas fa-user"></i>
+                                الاسم (اختياري)
+                            </label>
+                            <input type="text" id="commentName" class="form-input" placeholder="مجهول">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-star"></i>
+                                تقييمك للمتجر
+                            </label>
+                            <div class="star-rating-wrap">
+                                <div class="star-rating" id="starRating">
+                                    <input type="radio" name="rating" id="star5" value="5">
+                                    <label for="star5" title="ممتاز"><i class="fas fa-star"></i></label>
+                                    <input type="radio" name="rating" id="star4" value="4">
+                                    <label for="star4" title="جيد جداً"><i class="fas fa-star"></i></label>
+                                    <input type="radio" name="rating" id="star3" value="3">
+                                    <label for="star3" title="جيد"><i class="fas fa-star"></i></label>
+                                    <input type="radio" name="rating" id="star2" value="2">
+                                    <label for="star2" title="مقبول"><i class="fas fa-star"></i></label>
+                                    <input type="radio" name="rating" id="star1" value="1">
+                                    <label for="star1" title="ضعيف"><i class="fas fa-star"></i></label>
+                                </div>
+                                <span class="rating-text" id="ratingText">اختر تقييمك</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="commentText" class="form-label">
+                                <i class="fas fa-comment-alt"></i>
+                                تعليقك وملاحظاتك
+                            </label>
+                            <textarea id="commentText" class="form-input form-textarea" placeholder="شاركنا تجربتك مع متجر ماراثون سبورت..." rows="4" required></textarea>
+                        </div>
+
+                        <button type="submit" class="comment-submit-btn">
+                            <i class="fas fa-paper-plane"></i>
+                            <span>إرسال التقييم</span>
+                        </button>
+                    </form>
+
+                    <div class="comment-success" id="commentSuccess" style="display:none;">
+                        <div class="success-icon"><i class="fas fa-check-circle"></i></div>
+                        <h3>شكراً جزيلاً!</h3>
+                        <p>تم إرسال تقييمك بنجاح، نقدر رأيك ونسعى دائماً للتحسين.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reviews Display -->
+            <div class="reviews-display" id="reviewsDisplay">
+                <div class="reviews-grid" id="reviewsGrid"></div>
+                <div class="reviews-pagination" id="reviewsPagination"></div>
+            </div>
+        </div>
+    </section>
+
     <!-- Footer -->
     <footer class="footer">
         <div class="footer-brick-strip footer-sports-strip" aria-hidden="true">
@@ -455,6 +534,7 @@
                     <a href="https://marathonsport.store/" target="_blank" rel="noopener">متجر ماراثون الإلكتروني</a>
                     <a href="#categories">الأقسام الرياضية</a>
                     <a href="#branches">موقع الفرع</a>
+                    <a href="#Testimonials">آراء العملاء</a>
                 </div>
                 <div class="footer-section">
                     <h3>تواصل معنا</h3>

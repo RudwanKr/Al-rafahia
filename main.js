@@ -487,8 +487,10 @@ document.addEventListener("DOMContentLoaded", function () {
   // REVIEWS SYSTEM (Google Sheet Backend)
   // ==============================
 
-  const SCRIPT_URL =
-    "https://script.google.com/macros/s/AKfycbyxFGhAQhbDCwU9oIBb5SbY7pjXw7EIp6q2zNfMt_QQTkJPJb8l0wqJALiom4yuc3_zZg/exec";
+  const testimonialsSection = document.getElementById("Testimonials");
+  const SCRIPT_URL = testimonialsSection
+    ? (testimonialsSection.dataset.reviewsUrl || "").trim()
+    : "";
   const REVIEWS_PER_PAGE = 6;
   const ratingLabels = ["", "ضعيف", "مقبول", "جيد", "جيد جداً", "ممتاز"];
   const avatarColors = [
@@ -688,6 +690,11 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   async function loadRemoteReviews() {
+    if (!SCRIPT_URL) {
+      renderSummary();
+      renderReviews();
+      return;
+    }
     try {
       const res = await fetch(SCRIPT_URL);
       if (res.ok) {
@@ -725,6 +732,11 @@ document.addEventListener("DOMContentLoaded", function () {
       }
       if (!comment) {
         showMessage("الرجاء كتابة تعليقك", "error");
+        return;
+      }
+
+      if (!SCRIPT_URL) {
+        showMessage("خدمة التقييمات غير مفعلة لهذا المتجر بعد.", "error");
         return;
       }
 
